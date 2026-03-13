@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Click the Moving Box</title>
+
+<style>
+body{
+    text-align:center;
+    font-family:Arial;
+    background:linear-gradient(135deg,#43cea2,#185a9d);
+    color:white;
+}
+
+#gameArea{
+    width:500px;
+    height:400px;
+    background:white;
+    margin:30px auto;
+    position:relative;
+    border-radius:10px;
+}
+
+#box{
+    width:50px;
+    height:50px;
+    background:red;
+    position:absolute;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎮 Click the Moving Box</h1>
+<h2>Score: <span id="score">0</span></h2>
+
+<div id="gameArea">
+<div id="box"></div>
+</div>
+
+<script>
+
+const box = document.getElementById("box")
+const scoreDisplay = document.getElementById("score")
+
+let score = 0
+
+function moveBox(){
+
+    let x = Math.random()*450
+    let y = Math.random()*350
+
+    box.style.left = x + "px"
+    box.style.top = y + "px"
+
+}
+
+box.addEventListener("click",function(){
+
+    score++
+    scoreDisplay.innerText = score
+
+    moveBox()
+
+})
+
+setInterval(moveBox,1000)
+
+moveBox()
+
+</script>
+
+</body>
+</html>
